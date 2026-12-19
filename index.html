@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azii Music — Free Songs, No Ads</title>
+<meta name="description" content="Free music app: legal free songs in all languages . No ads, no payment, no login.">
+<meta name="theme-color" content="#2a0a4a">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#000;--panel:#121212;--card:#181818;--card2:#232323;--txt:#fff;--mut:#b3b3b3;--acc:#1ed760;--acc2:#1db954;--gold:#1ed760;--line:rgba(255,255,255,.08)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#1a2e22 0,#121212 340px,#000 700px);color:var(--txt);padding-bottom:215px;min-height:100vh}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#4d4d4d;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(0,0,0,.72);border-bottom:1px solid var(--line)}
+.hwrap{max-width:980px;margin:0 auto;padding:16px 20px 12px;display:flex;align-items:center;gap:14px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:11px}
+.logo:before{content:"▶";display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#000;font-size:17px;padding-left:3px;box-shadow:0 6px 22px rgba(30,215,96,.45)}
+.logo span{color:var(--acc)}
+.sub{color:var(--mut);font-size:13px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:18px 16px 10px}
+.tabs{display:flex;gap:8px;margin:6px 0 18px;background:rgba(255,255,255,.06);padding:6px;border-radius:999px}
+.tab{flex:1;padding:13px;border-radius:999px;border:0;background:transparent;color:var(--mut);font-size:15px;font-weight:800;cursor:pointer;transition:.2s}
+.tab.on{background:#fff;color:#000;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:10px 17px;min-height:42px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:.18s}
+.chip:hover{background:rgba(255,255,255,.2)}
+.chip.on{background:var(--acc);color:#000}
+.searchrow{display:flex;gap:9px;margin:2px 0 20px}
+.searchrow input{flex:1;min-width:0;padding:15px 20px;border-radius:999px;border:1px solid transparent;background:#242424;color:#fff;font-size:16px;outline:none;transition:.2s}
+.searchrow input:focus{border-color:#fff;background:#2a2a2a}
+.searchrow input::placeholder{color:#a7a7a7}
+.searchrow button{padding:15px 26px;border-radius:999px;border:0;background:var(--acc);color:#000;font-weight:900;font-size:15px;cursor:pointer;transition:.18s}
+.searchrow button:hover{transform:scale(1.04);background:#3be477}
+h2{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:10px 2px 14px}
+.song{display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:10px 14px;margin-bottom:4px;border-radius:12px;border:0;background:transparent;color:var(--txt);cursor:pointer;transition:background .15s;animation:fadeUp .35s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.song:hover{background:rgba(255,255,255,.08)}
+.song:active{transform:scale(.995)}
+.song.playing{background:rgba(30,215,96,.13)}
+.song.playing .t{color:var(--acc)}
+.art{flex:0 0 56px;width:56px;height:56px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,#1db954,#0d5c2e);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{flex:1;min-width:0}
+.t{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a{color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.dur{color:var(--mut);font-size:13px;font-weight:600;flex:0 0 auto}
+.msg{padding:30px 18px;text-align:center;color:var(--mut);background:var(--panel);border:1px dashed rgba(255,255,255,.16);border-radius:20px;line-height:1.65;font-weight:600}
+.msg button{margin-top:14px;padding:13px 26px;border-radius:999px;border:0;background:var(--acc);color:#000;font-weight:900;cursor:pointer;font-size:15px}
+.note{color:#e8e8e8;font-size:14px;line-height:1.65;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-bottom:16px}
+.note a{color:var(--acc);font-weight:800}
+.ytwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;margin-bottom:14px;display:none}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.quick button{padding:11px 17px;min-height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font-weight:700;cursor:pointer;font-size:14px;transition:.18s}
+.quick button:hover{background:rgba(255,255,255,.2)}
+#player{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:11px 16px calc(12px + env(safe-area-inset-bottom));z-index:50}
+.pinner{max-width:980px;margin:0 auto}
+.ptitle{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.partist{color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin-top:1px}
+.seekrow{display:flex;align-items:center;gap:11px;margin:7px auto 0;color:var(--mut);font-size:12px;font-weight:700;max-width:640px}
+.seekrow input{flex:1;accent-color:var(--acc);height:26px;cursor:pointer}
+.controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:2px}
+.cbtn{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:#d9d9d9;font-size:19px;cursor:pointer;transition:.15s}
+.cbtn:hover{color:#fff;transform:scale(1.1)}
+#playBtn{width:58px;height:58px;font-size:23px;background:#fff;color:#000;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#playBtn:hover{transform:scale(1.07)}
+.row2{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sbtn{padding:8px 15px;min-height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.09);color:#e8e8e8;font-weight:800;cursor:pointer;font-size:13px;transition:.15s}
+.sbtn:hover{background:rgba(255,255,255,.18)}
+.sbtn.on{background:var(--acc);color:#000}
+#toast{position:fixed;left:50%;bottom:228px;transform:translateX(-50%) translateY(16px);background:var(--acc);color:#000;padding:12px 20px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{max-width:980px;margin:0 auto;padding:10px 20px 24px;color:#8a8a8a;font-size:12px;line-height:1.7;text-align:center}
+#audioHead{display:none;text-align:center;background:linear-gradient(180deg,#234434 0,#121212 78%);border:1px solid var(--line);border-radius:28px;padding:26px 20px 20px;margin-bottom:16px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#audioHead .at{font-weight:900;font-size:21px;letter-spacing:-.3px;margin-top:20px;line-height:1.35}
+#audioHead .as{color:var(--mut);font-size:14px;font-weight:700;margin-top:5px}
+#audioHead .seekrow{max-width:520px;margin:16px auto 2px}
+#audioHead .controls{margin-top:8px}
+#audioHead #ytPlayBtn{width:64px;height:64px;font-size:25px;background:#fff;color:#000;border:0;border-radius:50%;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#ytSlot{max-width:460px;margin:0 auto;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 22px 54px rgba(0,0,0,.65)}
+#ytSlot iframe{width:100%;aspect-ratio:16/9;height:auto;display:block;border:0}
+#ytWrap{display:none!important}
+@media(max-width:560px){.logo{font-size:23px}.sub{display:none}h2{font-size:21px}.searchrow button{padding:15px 18px}}
+
+/* Azii Music — Premium Purple Liquid Glass */
+:root{--acc:#ff4d8d;--acc2:#ff7ab0;--gold:#ffb3d1;--mut:#d8c8f5;--line:rgba(255,255,255,.16)}
+body{background:linear-gradient(160deg,#2a0a4a 0,#170833 45%,#0d0524 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(560px 380px at 12% -5%,rgba(255,77,141,.42),transparent 65%),
+ radial-gradient(640px 460px at 95% 12%,rgba(124,58,237,.5),transparent 65%),
+ radial-gradient(520px 420px at 50% 108%,rgba(59,130,246,.32),transparent 65%)}
+header{background:rgba(35,12,70,.42);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.logo:before{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;box-shadow:0 8px 26px rgba(255,77,141,.5)}
+.logo span{background:linear-gradient(90deg,#ff7ab0,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs,.chip,.quick button,.sbtn{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.tab.on{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff}
+.chip.on{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;border-color:transparent}
+.chip:hover,.quick button:hover,.sbtn:hover{background:rgba(255,255,255,.17)}
+.sbtn.on{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff}
+.searchrow input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.searchrow input:focus{border-color:#ff7ab0;background:rgba(255,255,255,.14)}
+.searchrow button{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;box-shadow:0 8px 24px rgba(255,77,141,.45)}
+.song{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);border-radius:18px;margin-bottom:8px;padding:11px 15px}
+.song:hover{background:rgba(255,255,255,.12)}
+.song.playing{background:rgba(255,77,141,.16);border-color:rgba(255,122,176,.45)}
+.song.playing .t{color:#ff9ec4}
+.art{background:linear-gradient(135deg,#ff4d8d,#7c3aed);border-radius:13px}
+.msg,.note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px)}
+.msg button{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff}
+#player{background:rgba(32,10,64,.55);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border-top:1px solid rgba(255,255,255,.18);box-shadow:0 -12px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+#playBtn{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;box-shadow:0 10px 28px rgba(255,77,141,.55)}
+#toast{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff}
+#audioHead{background:linear-gradient(160deg,rgba(255,77,141,.22),rgba(124,58,237,.18) 55%,rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 28px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28)}
+#audioHead #ytPlayBtn{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;box-shadow:0 12px 32px rgba(255,77,141,.55)}
+.seekrow input{accent-color:#ff4d8d}
+footer{color:#b7a6e3}
+
+/* Azii Music — All updates: animated glow, song colour, home cards, fullscreen, EQ */
+body:before{animation:glowMove 18s ease-in-out infinite alternate}
+@keyframes glowMove{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.12)}}
+.logo:before,.tab.on,.chip.on,.sbtn.on,.searchrow button,.msg button,#playBtn,#toast,#audioHead #ytPlayBtn{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.song.playing{border-color:var(--acc)}
+.song.playing .t{color:var(--acc)}
+.seekrow input{accent-color:var(--acc)}
+.homecards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 18px}
+.hcard{border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 16px;min-height:96px;text-align:left;color:#fff;cursor:pointer;font-weight:900;font-size:19px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .18s}
+.hcard:hover{transform:translateY(-3px) scale(1.015)}
+.hcard small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:5px}
+.hcard:after{content:"▶";position:absolute;right:14px;bottom:10px;font-size:22px;opacity:.55}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;flex:0 0 auto}
+.eq i{width:4px;border-radius:3px;background:var(--acc);animation:eqB .7s ease-in-out infinite alternate}
+.eq i:nth-child(1){height:9px}.eq i:nth-child(2){height:17px;animation-delay:.15s}.eq i:nth-child(3){height:12px;animation-delay:.3s}.eq i:nth-child(4){height:16px;animation-delay:.45s}
+@keyframes eqB{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+#nowPlaying{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(16,4,36,.72);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
+#nowPlaying.open{display:flex}
+.npcard{width:100%;max-width:440px;max-height:94vh;overflow:auto;text-align:center;background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:32px;padding:24px 22px;box-shadow:0 34px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.npcard img{width:min(320px,78vw);aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.6);background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.nptitle{font-size:23px;font-weight:900;margin-top:20px;line-height:1.3}
+.npartist{color:var(--mut);font-weight:700;margin-top:5px}
+#npPlay{width:72px;height:72px;font-size:29px;border-radius:50%;border:0;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));cursor:pointer;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+#npClose{float:right;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.ptitle{cursor:pointer}
+@media(max-width:640px){
+ .homecards{grid-template-columns:repeat(2,1fr);gap:10px}
+ .hcard{min-height:84px;font-size:17px;padding:16px 14px}
+ main{padding:14px 12px 8px}
+ .tabs .tab{font-size:14px;padding:12px 6px}
+ .searchrow button{padding:14px 16px}
+ .song{gap:11px;padding:10px 12px}
+ .art{flex-basis:50px;width:50px;height:50px}
+ .row2{gap:6px}.sbtn{padding:8px 11px;font-size:12px}
+ #player{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .npcard{padding:20px 16px;border-radius:26px}
+}
+@media(min-width:641px){.homecards{grid-template-columns:repeat(3,1fr)}}
+
+/* Azii Music — Theme picker (all themes inside) */
+#themeBtn{margin-left:auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:inherit;font-weight:900;cursor:pointer;font-size:14px;backdrop-filter:blur(14px)}
+#themeSheet{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+#themeSheet.open{display:flex}
+.tscard{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:rgba(28,14,54,.92);border:1px solid rgba(255,255,255,.2);border-radius:28px 28px 0 0;padding:22px;color:#fff}
+.tscard h3{margin:0 0 4px;font-size:21px}
+.tscard p{margin:0 0 16px;color:#cfc2f2;font-size:13px;font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.topt{border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 14px;text-align:left;color:#fff;cursor:pointer;font-weight:900;font-size:15px;min-height:86px}
+.topt small{display:block;font-weight:700;opacity:.85;margin-top:4px;font-size:12px}
+.topt.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+#tsClose{float:right;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:17px}
+@media(min-width:641px){#themeSheet{align-items:center;padding:18px}.tscard{border-radius:28px}}
+@media(max-width:640px){#themeBtn{padding:10px 14px;font-size:13px}.tgrid{grid-template-columns:repeat(2,1fr)}}
+
+/* Theme overrides */
+body[data-theme="apple"]{background:#f5f5f7!important;color:#111}
+body[data-theme="apple"]:before{display:none}
+body[data-theme="apple"] header{background:rgba(255,255,255,.82)!important;color:#111}
+body[data-theme="apple"] .sub,body[data-theme="apple"] .a,body[data-theme="apple"] .partist,body[data-theme="apple"] footer{color:#6e6e73}
+body[data-theme="apple"] .song{background:#fff;border-color:rgba(0,0,0,.06);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+body[data-theme="apple"] .chip,body[data-theme="apple"] .quick button,body[data-theme="apple"] .sbtn{background:#e9e9ee;color:#111;border-color:transparent}
+body[data-theme="apple"] .searchrow input{background:#e9e9ee;color:#111;border-color:transparent}
+body[data-theme="apple"] #player{background:rgba(255,255,255,.88);color:#111;border-top-color:rgba(0,0,0,.08)}
+body[data-theme="apple"] .cbtn{color:#333}
+body[data-theme="apple"] .note,body[data-theme="apple"] .msg{background:#fff;color:#333}
+body[data-theme="apple"] #themeBtn{background:#e9e9ee;color:#111;border-color:transparent}
+
+body[data-theme="spotify"]{background:#000!important;color:#fff}
+body[data-theme="spotify"]:before{background:radial-gradient(600px 360px at 50% -5%,rgba(30,215,96,.28),transparent 65%)}
+body[data-theme="spotify"] header{background:rgba(0,0,0,.85)!important}
+body[data-theme="spotify"] .song{background:#121212;border-color:transparent}
+body[data-theme="spotify"] #player{background:rgba(0,0,0,.95)}
+
+body[data-theme="neon"]{background:#030014!important;color:#e0fbff}
+body[data-theme="neon"]:before{background:radial-gradient(560px 380px at 10% 0,rgba(0,255,255,.35),transparent 65%),radial-gradient(640px 460px at 95% 15%,rgba(255,0,200,.38),transparent 65%)}
+body[data-theme="neon"] .song{background:rgba(0,255,255,.06);border-color:rgba(0,255,255,.28);box-shadow:0 0 18px rgba(0,255,255,.12)}
+body[data-theme="neon"] header{background:rgba(3,0,20,.7)!important}
+body[data-theme="neon"] #player{background:rgba(3,0,24,.8)}
+
+body[data-theme="pastel"]{background:linear-gradient(160deg,#ffe4f1,#e6e0ff 55%,#d9f4ff)!important;color:#3b2a5d}
+body[data-theme="pastel"]:before{display:none}
+body[data-theme="pastel"] header{background:rgba(255,255,255,.55)!important;color:#3b2a5d}
+body[data-theme="pastel"] .sub,body[data-theme="pastel"] .a,body[data-theme="pastel"] .partist,body[data-theme="pastel"] footer{color:#7a6aa8}
+body[data-theme="pastel"] .song{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.8)}
+body[data-theme="pastel"] .chip,body[data-theme="pastel"] .quick button,body[data-theme="pastel"] .sbtn{background:rgba(255,255,255,.65);color:#3b2a5d}
+body[data-theme="pastel"] .searchrow input{background:rgba(255,255,255,.7);color:#3b2a5d}
+body[data-theme="pastel"] #player{background:rgba(255,240,248,.82);color:#3b2a5d}
+body[data-theme="pastel"] .cbtn{color:#5b478f}
+body[data-theme="pastel"] .note,body[data-theme="pastel"] .msg{background:rgba(255,255,255,.65);color:#4a3875}
+body[data-theme="pastel"] #themeBtn{background:rgba(255,255,255,.65);color:#3b2a5d}
+
+body[data-theme="cinema"]{background:#0a0505!important;color:#fff7e6}
+body[data-theme="cinema"]:before{background:radial-gradient(640px 420px at 50% -5%,rgba(220,38,38,.4),transparent 65%),radial-gradient(520px 380px at 90% 100%,rgba(245,158,11,.3),transparent 65%)}
+body[data-theme="cinema"] .song{background:rgba(255,215,140,.06);border-color:rgba(245,197,66,.25)}
+body[data-theme="cinema"] header{background:rgba(10,5,5,.78)!important}
+body[data-theme="cinema"] #player{background:rgba(14,6,6,.88)}
+
+body[data-theme="minimal"]{background:#17102b!important;color:#fff}
+body[data-theme="minimal"]:before{display:none}
+body[data-theme="minimal"] .song{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.07);box-shadow:none}
+body[data-theme="minimal"] header{background:rgba(23,16,43,.92)!important}
+body[data-theme="minimal"] #player{background:rgba(20,13,40,.96)}
+
+/* Azii Music — Font picker */
+body[data-font="poppins"],body[data-font="poppins"] button,body[data-font="poppins"] input{font-family:"Poppins",system-ui,sans-serif}
+body[data-font="inter"],body[data-font="inter"] button,body[data-font="inter"] input{font-family:"Inter",system-ui,sans-serif}
+body[data-font="luxury"],body[data-font="luxury"] button,body[data-font="luxury"] input{font-family:"Poppins",system-ui,sans-serif}
+body[data-font="luxury"] .logo,body[data-font="luxury"] h2,body[data-font="luxury"] .nptitle,body[data-font="luxury"] .hcard{font-family:"Playfair Display",serif}
+body[data-font="baloo"],body[data-font="baloo"] button,body[data-font="baloo"] input{font-family:"Baloo 2",system-ui,sans-serif}
+body[data-font="space"],body[data-font="space"] button,body[data-font="space"] input{font-family:"Space Grotesk",system-ui,sans-serif}
+.fopt{border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:15px 14px;text-align:left;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:800;font-size:16px;min-height:74px}
+.fopt small{display:block;font-weight:600;opacity:.8;margin-top:3px;font-size:12px}
+.fopt.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+
+/* Azii Music — Playlist, Recent, Lyrics, Queue */
+#recentSec{display:none;margin:2px 0 16px}
+#recentSec h2{margin-bottom:10px}
+.recentrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.recentrow::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 132px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border-radius:18px;padding:10px;color:inherit;text-align:left;cursor:pointer}
+.rcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.rcard .rt{font-weight:800;font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard .ra{font-size:11px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#npLyrics{display:none;text-align:left;white-space:pre-wrap;line-height:1.75;font-size:15px;max-height:300px;overflow:auto;margin-top:16px;padding:16px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14)}
+#queueSheet{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+#queueSheet.open{display:flex}
+.qitem{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:0;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;margin-bottom:8px;font-weight:700}
+.qitem.now{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+@media(min-width:641px){#queueSheet{align-items:center;padding:18px}}
+
+body[data-font="jakarta"],body[data-font="jakarta"] button,body[data-font="jakarta"] input{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.01em}
+body[data-font="jakarta"] .logo,body[data-font="jakarta"] h2,body[data-font="jakarta"] .nptitle,body[data-font="jakarta"] .hcard,body[data-font="jakarta"] .ptitle{font-family:"Sora","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+
+/* Azii Music — Performance: smooth phone + desktop, look same */
+.song,.chip,.quick button,.sbtn,.tabs,.searchrow input,.msg,.note,.rcard{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.song{animation:none!important;content-visibility:auto;contain-intrinsic-size:76px;box-shadow:none!important}
+.hcard{box-shadow:0 8px 20px rgba(0,0,0,.32)!important}
+body:before{animation-duration:36s}
+header{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#player{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+img{content-visibility:auto}
+@media(max-width:640px){
+  body:before{animation:none}
+  header,#player{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hcard{box-shadow:0 6px 16px rgba(0,0,0,.3)!important}
+  #audioHead,.npcard{box-shadow:0 16px 40px rgba(0,0,0,.45)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.eq i{animation:none!important}
+}
+
+/* Layout polish: compact player, equal recent cards, wider desktop */
+.rcard{height:188px}
+.rcard img{height:104px;aspect-ratio:auto}
+#player{padding:8px 14px calc(9px + env(safe-area-inset-bottom))}
+.controls{gap:16px;margin-top:0}
+.cbtn{width:42px;height:42px}
+#playBtn{width:52px;height:52px}
+.row2{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
+.row2::-webkit-scrollbar{display:none}
+.sbtn{flex:0 0 auto}
+@media(min-width:641px){
+ .hwrap,main,footer{max-width:1120px}
+ .row2{justify-content:center}
+ body{padding-bottom:196px}
+}
+@media(max-width:640px){
+ body{padding-bottom:196px}
+ .rcard{flex-basis:124px;height:180px}
+ .rcard img{height:98px}
+}
+
+.logo:before{display:none!important}
+#logoIcon{display:inline-flex;width:44px;height:44px;flex:0 0 44px}
+#logoIcon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 16px rgba(255,77,141,.45))}
+.lopt{border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font-weight:800;font-size:14px}
+.lopt svg{width:64px;height:64px;display:block;margin:0 auto 8px}
+.lopt.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+
+#ytSlot{position:relative;max-width:440px;margin:0 auto;border-radius:18px;overflow:hidden;background:#000}
+#ytSlot iframe{width:100%!important;height:248px!important;display:block;border:0}
+.posterCover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:3}
+@media(max-width:640px){#ytSlot iframe{height:210px!important}}
+
+main{display:flex;flex-direction:column}
+#ytSec{order:-1}
+#ytSec .note{display:none}
+
+#freeSec .searchrow{display:none}
+#ytResults{display:none}
+
+#miniPlayer{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(255,77,141,.92),rgba(124,58,237,.94));color:#fff;box-shadow:0 18px 45px rgba(0,0,0,.55);cursor:pointer;max-width:760px;margin:0 auto}
+#miniPlayer img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:0 0 52px}
+#miniPlayer .mt{flex:1;min-width:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniPlayer .ma{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniPlayer button{border:0;background:rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;flex:0 0 44px}
+#miniClose{position:absolute;top:14px;right:14px;border:0;background:rgba(255,255,255,.16);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+#audioHead{position:relative}
+
+/* Premium clean UI */
+body{padding-bottom:320px!important}
+h2{font-size:20px;letter-spacing:-.3px;margin:26px 0 12px}
+.song{border-radius:18px;padding:10px 12px;gap:14px}
+.song .art,.song .art img{width:58px;height:58px;border-radius:14px}
+.song .t{font-size:15.5px}
+.song.playing{background:linear-gradient(135deg,rgba(255,77,141,.28),rgba(124,58,237,.28));border-color:rgba(255,255,255,.35)}
+.hcard{border-radius:22px;min-height:96px;font-size:21px}
+.quick button,.chip{border-radius:999px}
+#audioHead{border-radius:32px;padding:34px 22px 26px}
+#ytSlot{box-shadow:0 24px 60px rgba(255,77,141,.35);border-radius:22px}
+#audioHead .at{font-size:24px}
+#audioHead #ytPlayBtn{width:72px;height:72px;font-size:28px}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(24,6,48,.88);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.16)}
+#bottomNav button{border:0;background:none;color:#fff;font-weight:800;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 14px;border-radius:14px}
+#bottomNav button span{font-size:21px}
+#bottomNav button:active{background:rgba(255,255,255,.14)}
+#miniPlayer{bottom:86px}
+#player{bottom:72px;border-radius:24px 24px 0 0}
+@media(max-width:640px){.song .art,.song .art img{width:52px;height:52px}#audioHead .at{font-size:20px}}
+
+/* No-lag performance */
+.song{content-visibility:auto;contain-intrinsic-size:78px}
+.song img{content-visibility:auto}
+@media(max-width:820px){
+ #bottomNav,#player,header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ #bottomNav{background:rgba(24,6,48,.97)}
+ .song,.hcard,#audioHead{box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+ body:before,body:after{animation:none!important}
+}
+
+#player .row2,#player .controls{max-width:100%;overflow-x:auto;scrollbar-width:none}
+#player .row2::-webkit-scrollbar{display:none}
+
+#listTitle{scroll-margin-top:120px}
+#player{padding:8px 14px}
+#player .ptitle{font-size:15px}
+#player .partist{font-size:12px}
+#player .controls button{width:42px;height:42px}
+#player #playBtn{width:52px!important;height:52px!important}
+
+/* Compact popup player */
+#player{left:12px!important;right:12px!important;bottom:84px!important;max-width:760px;margin:0 auto;border-radius:22px!important;border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 45px rgba(0,0,0,.55);padding:10px 16px 12px!important;display:none}
+#player .pinner{max-width:none}
+#player .ptitle{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#player .partist{font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .seekrow{margin:6px 0 2px}
+#player .controls{margin:2px 0}
+#player .row2{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:2px;scrollbar-width:none;justify-content:flex-start}
+#player .row2::-webkit-scrollbar{display:none}
+#player .row2 button{flex:0 0 auto;padding:7px 12px;font-size:12.5px}
+#bottomNav{min-height:66px;align-items:center}
+#bottomNav button{line-height:1.15}
+body{padding-bottom:240px!important}
+@media(max-width:640px){#player{left:8px!important;right:8px!important;bottom:80px!important}#miniPlayer{bottom:80px}}
+
+/* Full-screen poster popup */
+#audioHead{position:fixed!important;inset:0;z-index:90;overflow-y:auto;border-radius:0!important;margin:0!important;padding:64px 22px 40px!important;background:linear-gradient(170deg,#3b0764,#170833 70%)!important}
+#audioHead #ytSlot{max-width:min(92vw,520px)}
+#audioHead #ytSlot iframe{height:min(52vw,300px)!important}
+.posterCover{transform:scale(1.02)}
+#miniClose{top:16px;left:16px;right:auto;width:46px;height:46px;font-size:22px;z-index:5}
+
+/* Clean search results */
+body.searching #recentSec,body.searching #homeCards,body.searching #chartBtns,body.searching #moodBtns,body.searching #movieBtns,body.searching #langChips,body.searching #historyRow,body.searching #quickBtns,body.searching #list,body.searching #listTitle,body.searching footer{display:none!important}
+body.searching #freeSec h2{display:none!important}
+body.searching #ytSec h2{display:none!important}
+
+#ytLyrics{max-width:560px;margin:22px auto 10px;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;white-space:pre-line;line-height:1.75;font-size:15.5px;color:#f3e8ff}
+#ytLyrics h3{margin:0 0 10px;font-size:17px}
+</style>
+<link rel="manifest" href="manifest.json"><link id="favicon" rel="icon" type="image/svg+xml" href="icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Azii Music">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sora:wght@600;700;800&family=Poppins:wght@600;800&family=Inter:wght@600;800&family=Playfair+Display:wght@800&family=Baloo+2:wght@700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="logo"><span id="logoIcon"></span>Azii <span>Music</span></div>
+  <div class="sub">Free songs • No ads • No payment • No login</div>
+  <button id="themeBtn" type="button">🎨 Theme</button>
+</div></header>
+<main>
+  <div class="tabs" style="display:none">
+    <button class="tab on" id="tabFree" type="button">🎵 Free Songs</button>
+    <button class="tab" id="tabYt" type="button">🎧 All Songs</button>
+  </div>
+
+  <section id="freeSec">
+    <div id="recentSec"><h2>🕘 Recently Played</h2><div class="recentrow" id="recentRow"></div></div>
+    <div class="homecards" id="homeCards">
+      <button class="hcard" type="button" data-q="tamil" style="background:linear-gradient(135deg,#ff4d8d,#7c3aed)">Tamil<small>Latest Tamil songs</small></button>
+      <button class="hcard" type="button" data-q="hindi" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">Hindi<small>Bollywood hits</small></button>
+      <button class="hcard" type="button" data-q="english" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">English<small>Pop hits</small></button>
+      <button class="hcard" type="button" data-q="anirudh" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">Anirudh<small>Rockstar songs</small></button>
+      <button class="hcard" type="button" data-q="rahman" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">A.R. Rahman<small>Legend songs</small></button>
+      <button class="hcard" type="button" data-q="lofi" style="background:linear-gradient(135deg,#6366f1,#a855f7)">Lo-Fi<small>Chill beats</small></button>
+    </div>
+    <h2>📈 Daily Mix & Top Charts</h2>
+    <div class="quick" id="chartBtns"></div>
+    <h2>😊 Mood Playlists</h2>
+    <div class="quick" id="moodBtns"></div>
+    <h2>🎬 Movie Collections</h2>
+    <div class="quick" id="movieBtns"></div>
+    <div class="chips" id="langChips">
+      <button class="chip on" type="button" data-q="" data-name="Trending">🔥 Trending</button>
+      <button class="chip" type="button" data-q="tamil" data-name="Tamil">Tamil</button>
+      <button class="chip" type="button" data-q="hindi" data-name="Hindi">Hindi</button>
+      <button class="chip" type="button" data-q="english" data-name="English">English</button>
+      <button class="chip" type="button" data-q="malayalam" data-name="Malayalam">Malayalam</button>
+      <button class="chip" type="button" data-q="telugu" data-name="Telugu">Telugu</button>
+      <button class="chip" type="button" data-q="kannada" data-name="Kannada">Kannada</button>
+      <button class="chip" type="button" data-q="punjabi" data-name="Punjabi">Punjabi</button>
+      <button class="chip" type="button" data-q="anirudh" data-name="Anirudh">Anirudh</button>
+      <button class="chip" type="button" data-q="rahman" data-name="A.R. Rahman">A.R. Rahman</button>
+      <button class="chip" type="button" data-q="ilaiyajaa" data-name="Ilaiyajaa">Ilaiyajaa</button>
+      <button class="chip" type="button" data-q="lofi" data-name="Lo-Fi">Lo-Fi</button>
+      <button class="chip" type="button" data-q="__fav" data-name="Favourites">❤️ Favourites</button>
+      <button class="chip" type="button" data-q="__playlist" data-name="En Playlist">🎧 En Playlist</button>
+    </div>
+    <div class="searchrow">
+      <input id="searchInput" type="search" placeholder="Song / artist search pannu…" autocomplete="off">
+      <button id="voiceBtn" type="button" aria-label="Voice search" style="padding:15px 18px">🎤</button>
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+    <div class="quick" id="historyRow" style="margin-bottom:12px"></div>
+    <div id="ytResults"></div>
+    <h2 id="listTitle">Trending free songs</h2>
+    <div id="list"><div class="msg">Songs load aagudhu… konjam wait pannu 🎵</div></div>
+  </section>
+
+  <section id="ytSec">
+    <div class="note">Movie songs ella language-um inga kekalam. Song peru type panni <b>Thedu</b> tap pannu — songs app-laye varum, tap panna poster-oda play aagum.</div>
+    <div class="searchrow">
+      <input id="ytSearchInput" type="search" placeholder="Endha song venum? Peru type pannu… 🎵" autocomplete="off">
+      <button id="voiceBtn2" type="button" aria-label="Voice search" style="padding:15px 18px">🎤</button><button id="ytSearchBtn" type="button">Thedu 🔍</button>
+    </div>
+    <div id="ytSearchResults"></div>
+    <div class="searchrow">
+      <input id="ytInput" style="display:none" type="url" placeholder="Song link paste pannu…" autocomplete="off">
+      <button id="ytPlay" type="button" style="display:none">Play ▶</button>
+    </div>
+    <div id="audioHead"></div>
+    <div class="ytwrap" id="ytWrap"></div>
+    <h2>Quick search</h2>
+    <div class="quick" id="quickBtns"></div>
+    
+  </section>
+</main>
+<footer>Azii Music — fully free. Payment-um illa, login-um illa.</footer>
+
+<nav id="bottomNav"><button id="navHome" type="button"><span>🏠</span>Home</button><button id="navSearch" type="button"><span>🔍</span>Search</button><button id="navPlaylist" type="button"><span>🎧</span>Playlist</button><button id="navFav" type="button"><span>❤️</span>Favourites</button></nav>
+<div id="miniPlayer"><img id="miniImg" alt=""><div class="mt"><div id="miniTitle">Song</div><div class="ma" id="miniArtist"></div></div><button id="miniPrev" type="button">⏮</button><button id="miniPlay" type="button">⏸</button><button id="miniNext" type="button">⏭</button></div>
+<div id="player">
+  <div class="pinner">
+    <div class="ptitle" id="pTitle">Oru song select pannu 🎵</div>
+    <div class="partist" id="pArtist">Free Songs-la irundhu edhavadhu tap pannu</div>
+    <div class="seekrow"><span id="curT">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="durT">0:00</span></div>
+    <div class="controls">
+      <button class="cbtn" id="rewBtn" type="button" aria-label="Back 10 seconds">⏪10</button>
+      <button class="cbtn" id="prevBtn" type="button" aria-label="Previous">⏮</button>
+      <button class="cbtn" id="playBtn" type="button" aria-label="Play or pause">▶</button>
+      <button class="cbtn" id="nextBtn" type="button" aria-label="Next">⏭</button>
+      <button class="cbtn" id="fwdBtn" type="button" aria-label="Forward 10 seconds">10⏩</button>
+    </div>
+    <div class="row2">
+      <button class="sbtn" id="shuffleBtn" type="button">🔀 Shuffle OFF</button>
+      <button class="sbtn" id="loopBtn" type="button">🔁 Loop OFF</button>
+      <button class="sbtn" id="favBtn" type="button">🤍 Favourite</button>
+      <button class="sbtn" id="sleepBtn" type="button">🌙 Sleep OFF</button>
+      <button class="sbtn" id="expandBtn" type="button">⛶ Player</button>
+      <button class="sbtn" id="addPlaylistBtn" type="button">➕ Playlist</button>
+      <button class="sbtn" id="queueBtn" type="button">☰ Queue</button>
+      <button class="sbtn" id="radioBtn" type="button">📻 Radio</button>
+      <button class="sbtn" id="shareBtn" type="button">💬 Share</button>
+      <button class="sbtn" id="speedBtn" type="button">⏩ Speed 1x</button>
+      <button class="sbtn" id="fadeBtn" type="button">🎚️ Crossfade OFF</button>
+      <button class="sbtn" id="installBtn" type="button" style="display:none">📲 Install App</button>
+    </div>
+  </div>
+</div>
+<div id="nowPlaying"><div class="npcard">
+  <button id="npClose" type="button" aria-label="Close">✕</button>
+  <div style="clear:both"></div>
+  <img id="npArt" alt="">
+  <div class="nptitle" id="npTitle">Song</div>
+  <div class="npartist" id="npArtist"></div>
+  <div class="seekrow"><span id="npCur">0:00</span><input id="npSeek" type="range" min="0" max="100" value="0"><span id="npDur">0:00</span></div>
+  <div class="controls">
+    <button class="cbtn" id="npPrev" type="button">⏮</button>
+    <button id="npPlay" type="button">▶</button>
+    <button class="cbtn" id="npNext" type="button">⏭</button>
+  </div>
+  <button class="sbtn" id="lyricsBtn" type="button" style="margin-top:12px">🎤 Lyrics kaatu</button>
+  <div id="npLyrics"></div>
+</div></div>
+<div id="themeSheet"><div class="tscard">
+  <button id="tsClose" type="button">✕</button>
+  <h3>🎨 Theme select pannu</h3>
+  <p>Eppo edhu pudikudho adhula maathiko. Select panna theme save aayidum.</p>
+  <div class="tgrid" id="themeGrid"></div>
+  <h3 style="margin-top:22px">🔤 Font select pannu</h3>
+  <p>Eppo edhu pudikudho adhula maathiko. Font-um save aayidum.</p>
+  <div class="tgrid" id="fontGrid"></div>
+  <h3 style="margin-top:22px">🎵 Logo select pannu</h3>
+  <p>Eppo edhu pudikudho adhula maathiko. Logo save aayidum.</p>
+  <div class="tgrid" id="logoGrid"></div>
+</div></div>
+<div id="queueSheet"><div class="tscard">
+  <button id="qClose" type="button" style="float:right;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer">✕</button>
+  <h3>☰ Queue — Up Next</h3><p>Song touch panna adhu play aagum.</p>
+  <div id="queueList"></div>
+</div></div>
+<div id="toast"></div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function(){
+"use strict";
+var HOSTS=["https://api.audius.co","https://discoveryprovider.audius.co"];
+var APP="AshikMusic";
+var audio=document.getElementById("audio");
+var listEl=document.getElementById("list");
+var titleEl=document.getElementById("listTitle");
+var tracks=[], current=-1, shuffle=false, loopMode=0; // 0 off,1 all,2 one
+var mode={type:"trending",q:"",name:"Trending",offset:0,more:true};
+var sleepMin=0, sleepTimer=null, errCount=0;
+var favs=[];
+try{ favs=JSON.parse(localStorage.getItem("am_favs")||"[]"); }catch(e){ favs=[]; }
+
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.className="show"; clearTimeout(t._h); t._h=setTimeout(function(){t.className="";},2400); }
+function fmt(s){ if(!isFinite(s)||s<0)s=0; s=Math.floor(s); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function dec(s){ var t=document.createElement('textarea'); t.innerHTML=String(s||''); return t.value; }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+function api(path){
+  var i=0;
+  function attempt(){
+    return fetch(HOSTS[i]+path).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+    .catch(function(e){ i++; if(i<HOSTS.length) return attempt(); throw e; });
+  }
+  return attempt();
+}
+function streamUrl(id){ return HOSTS[0]+"/v1/tracks/"+encodeURIComponent(id)+"/stream?app_name="+APP; }
+
+function render(){
+  if(!tracks.length){
+    listEl.innerHTML='<div class="msg">Inga songs illa pa 😅<br>Vera language illa search try pannu.</div>';
+    return;
+  }
+  var html="";
+  tracks.forEach(function(tr,idx){
+    var art=tr.artwork&&(tr.artwork["150x150"]||tr.artwork["480x480"]);
+    var letter=esc((tr.title||"?").trim().charAt(0).toUpperCase()||"♪");
+    html+='<button class="song'+(idx===current?" playing":"")+'" type="button" data-idx="'+idx+'">'
+      +'<span class="art">'+(art?'<img src="'+esc(art)+'" alt="" loading="lazy" onerror="this.remove()">':letter)+'</span>'
+      +'<span class="meta"><span class="t">'+esc(tr.title)+'</span><br><span class="a">'+esc(tr.user&&tr.user.name||"Unknown artist")+'</span></span>'
+      +(idx===current?'<span class="eq"><i></i><i></i><i></i><i></i></span>':'')+'<span class="dur">'+fmt(tr.duration)+'</span></button>';
+  });
+  if(mode.more&&mode.type!=="fav"){
+    html+='<button class="song" type="button" id="loadMoreBtn" style="justify-content:center;font-weight:900;font-size:16px;padding:17px">⬇️ Innum songs load pannu ('+tracks.length+' songs iruku)</button>';
+  }
+  listEl.innerHTML=html;
+}
+function loading(name){
+  titleEl.textContent=name+" free songs";
+  listEl.innerHTML='<div class="msg">'+esc(name)+' songs load aagudhu… 🎵</div>';
+}
+function loadError(name,retryFn){
+  listEl.innerHTML='<div class="msg">Songs load aagala pa 😕<br>Internet check panni marupadiyum try pannu.<br><button type="button" id="retryBtn">🔄 Marupadiyum try pannu</button></div>';
+  var b=document.getElementById("retryBtn");
+  if(b) b.addEventListener("click",retryFn);
+}
+function clean(d){ return (d.data||[]).filter(function(t){return t&&t.id&&t.is_streamable!==false;}); }
+function loadTrending(){
+  mode={type:"trending",q:"",name:"Trending",offset:0,more:true};
+  loading("Trending");
+  api("/v1/tracks/trending?limit=100&offset=0&app_name="+APP).then(function(d){
+    tracks=clean(d); mode.offset=tracks.length; mode.more=tracks.length>=100;
+    current=-1; render(); toast("Trending — "+tracks.length+" songs 🔥");
+  }).catch(function(){ loadError("Trending",loadTrending); });
+}
+function loadSearch(q,name){
+  mode={type:"search",q:q,name:name,offset:0,more:true};
+  loading(name);
+  api("/v1/tracks/search?query="+encodeURIComponent(q)+"&limit=100&offset=0&app_name="+APP).then(function(d){
+    tracks=clean(d); mode.offset=tracks.length; mode.more=tracks.length>0;
+    current=-1; render(); toast(name+" — "+tracks.length+" songs 🎵");
+  }).catch(function(){ loadError(name,function(){loadSearch(q,name);}); });
+}
+function loadMore(){
+  var btn=document.getElementById("loadMoreBtn");
+  if(btn) btn.textContent="Songs load aagudhu… 🎵";
+  var path=mode.type==="trending"
+    ? "/v1/tracks/trending?limit=100&offset="+mode.offset+"&app_name="+APP
+    : "/v1/tracks/search?query="+encodeURIComponent(mode.q)+"&limit=100&offset="+mode.offset+"&app_name="+APP;
+  api(path).then(function(d){
+    var batch=clean(d);
+    var seen={}; tracks.forEach(function(t){seen[t.id]=1;});
+    var fresh=batch.filter(function(t){return !seen[t.id];});
+    mode.offset+=batch.length;
+    if(!batch.length||!fresh.length){ mode.more=false; render(); toast("Ellaa songs-um vandhuduchu ✅ "+tracks.length+" songs"); return; }
+    tracks=tracks.concat(fresh);
+    render(); toast("Ippo "+tracks.length+" songs 🎵");
+  }).catch(function(){ toast("Load aagala, marupadiyum tap pannu 🔄"); render(); });
+}
+function loadFavs(){
+  mode={type:"fav",q:"",name:"Favourites",offset:0,more:false};
+  titleEl.textContent="❤️ Un favourites";
+  tracks=favs.slice(); current=-1; render();
+  if(tracks.length) toast("Favourites — "+tracks.length+" songs ❤️");
+}
+
+var AZII_YT_KEY="YOUR_YOUTUBE_API_KEY"; /* domain-restricted to Azii Music sites only */
+function ytKey(){ try{ return localStorage.getItem("am_ytkey")||AZII_YT_KEY; }catch(e){ return AZII_YT_KEY; } }
+var ytQueue=[], ytIndex=-1, ytPlayer=null, ytReady=false, ytPendingId=null, ytLoop=false, ytTimer=null, ytPlaying=false, ytWant=false;
+(function(){ var s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
+window.onYouTubeIframeAPIReady=function(){ ytReady=true; if(ytPendingId){ var id=ytPendingId; ytPendingId=null; createYtPlayer(id); } };
+function createYtPlayer(id){
+  var slot=document.getElementById("ytSlot");
+  if(!slot) return;
+  var old=document.getElementById('ytPlayer'); if(old) old.remove(); var d=document.createElement('div'); d.id='ytPlayer'; slot.appendChild(d);
+  ytPlayer=new YT.Player("ytPlayer",{width:"440",height:"248",videoId:id,
+    playerVars:{autoplay:1,rel:0,playsinline:1,controls:0,iv_load_policy:3,fs:0,modestbranding:1,disablekb:1},
+    events:{
+      onReady:function(e){ e.target.playVideo(); startYtTimer(); },
+      onStateChange:function(e){
+        ytPlaying=(e.data===YT.PlayerState.PLAYING);
+        if(e.data===YT.PlayerState.PAUSED&&ytWant){ setTimeout(function(){ if(ytWant&&ytPlayer) try{ytPlayer.playVideo();}catch(err){} },400); }
+        var b=document.getElementById("ytPlayBtn"); if(b) b.textContent=ytPlaying?"⏸":"▶";
+        if(e.data===YT.PlayerState.ENDED){
+          if(ytLoop){ ytPlayer.seekTo(0); ytPlayer.playVideo(); }
+          else ytNext(1);
+        }
+      },
+      onError:function(){ toast("Indha song app-la play aagala, adutha song try pannu ⏭"); }
+    }});
+}
+function startYtTimer(){
+  clearInterval(ytTimer);
+  ytTimer=setInterval(function(){
+    if(!ytPlayer||!ytPlayer.getCurrentTime) return;
+    var cur=ytPlayer.getCurrentTime()||0, dur=ytPlayer.getDuration()||0;
+    var c=document.getElementById("ytCur"), d=document.getElementById("ytDur"), sk=document.getElementById("ytSeek");
+    if(c) c.textContent=fmt(cur);
+    if(d) d.textContent=fmt(dur);
+    if(sk&&dur&&document.activeElement!==sk) sk.value=Math.round(cur/dur*100);
+  },500);
+}
+function playYouTube(id,title,thumb,chan){
+  ytWant=true; try{ if(window.AziiNative&&AziiNative.stopFree) AziiNative.stopFree(); }catch(e){} try{ if(window.AziiNative&&AziiNative.setNowPlaying) AziiNative.setNowPlaying(title||'Song',chan||'',thumb||'',true); }catch(e){} window.__aziiFreePlaying=false; audio.pause();
+  tabYt.click(); document.getElementById('player').style.display='none'; document.body.style.paddingBottom='30px';
+  var head=document.getElementById("audioHead");
+  head.style.display="none";
+  head.innerHTML='<button id="miniClose" type="button">⌄</button><div id="ytSlot">'+(thumb?'<img class="posterCover" src="'+esc(thumb)+'" alt="">':'')+'</div>' 
+    +'<div class="at">'+esc(title||"Song")+'</div>'
+    +'<div class="as">'+esc(chan||"")+'</div>'
+    +'<div class="seekrow"><span id="ytCur">0:00</span><input id="ytSeek" type="range" min="0" max="100" value="0"><span id="ytDur">0:00</span></div>'
+    +'<div class="controls"><button class="cbtn" id="ytPrevBtn" type="button">⏮</button>'
+    +'<button class="cbtn" id="ytPlayBtn" type="button">⏸</button>'
+    +'<button class="cbtn" id="ytNextBtn" type="button">⏭</button></div>'
+    +'<div class="row2"><button class="sbtn'+(ytLoop?" on":"")+'" id="ytLoopBtn" type="button">🔁 Loop '+(ytLoop?"ON":"OFF")+'</button> <button class="sbtn" id="ytPipBtn" type="button">📺 PiP</button></div>'
+    +'<div id="ytLyrics"><h3>🎤 Lyrics</h3>Lyrics load aagudhu…</div>';
+  document.getElementById("ytPlayBtn").addEventListener("click",function(){
+    if(!ytPlayer) return;
+    if(ytPlaying){ ytWant=false; ytPlayer.pauseVideo(); } else { ytWant=true; ytPlayer.playVideo(); } try{ if(window.AziiNative&&AziiNative.setNowPlaying){ var mt=document.getElementById('miniTitle'),ma=document.getElementById('miniArtist'),mi=document.getElementById('miniImg'); AziiNative.setNowPlaying(mt?mt.textContent:'Song',ma?ma.textContent:'',mi?mi.src:'',ytWant); } }catch(e){}
+  });
+  document.getElementById("ytNextBtn").addEventListener("click",function(){ ytNext(1); });
+  document.getElementById("ytPrevBtn").addEventListener("click",function(){ ytNext(-1); });
+  document.getElementById("ytLoopBtn").addEventListener("click",function(){
+    ytLoop=!ytLoop;
+    this.textContent="🔁 Loop "+(ytLoop?"ON":"OFF");
+    this.classList.toggle("on",ytLoop);
+    toast("Loop "+(ytLoop?"ON 🔁":"OFF"));
+  });
+  document.getElementById("ytSeek").addEventListener("input",function(){
+    if(ytPlayer&&ytPlayer.getDuration) ytPlayer.seekTo(this.value/100*ytPlayer.getDuration(),true);
+  });
+  var mp=document.getElementById("miniPlayer");
+  mp.style.display="flex";
+  document.getElementById("miniImg").src=thumb||"";
+  document.getElementById("miniTitle").textContent=title||"Song";
+  document.getElementById("miniArtist").textContent=chan||"";
+  document.getElementById("miniPlay").textContent="⏸";
+  (function(){
+    var clean=(title||"").replace(/\(.*?\)|\[.*?\]/g,"").replace(/official|audio song|lyrical|lyrics|video song|jukebox|full song/gi,"").replace(/\s+/g," ").trim();
+    var urls=["https://lrclib.net/api/search?q="+encodeURIComponent(clean+" tamil"),"https://lrclib.net/api/search?q="+encodeURIComponent(clean)];
+    Promise.all(urls.map(function(u){return fetch(u).then(function(r){return r.json();}).catch(function(){return [];});})).then(function(all){
+      var d=[].concat(all[0]||[],all[1]||[]);
+      var box=document.getElementById("ytLyrics"); if(!box) return;
+      var hits=(d||[]).filter(function(x){return x.plainLyrics;});
+      var hit=hits.filter(function(x){return /[\u0B80-\u0BFF]/.test(x.plainLyrics);})[0]||hits[0];
+      box.innerHTML="<h3>🎤 Lyrics</h3>"+(hit?esc(hit.plainLyrics):"Indha song-ku lyrics kidaikala pa 😕");
+    }).catch(function(){ var box=document.getElementById("ytLyrics"); if(box) box.innerHTML="<h3>🎤 Lyrics</h3>Lyrics load aagala pa 😕"; });
+  })();
+
+  document.getElementById("miniClose").addEventListener("click",function(){ head.style.display="none"; });
+  toast("🎧 Audio mode — song kekudhu");
+  if(ytReady&&window.YT&&YT.Player) createYtPlayer(id);
+  else ytPendingId=id;
+}
+function ytNext(dir){
+  if(!ytQueue.length){ toast("Adutha song illa pa 🎵"); return; }
+  ytIndex=(ytIndex+dir+ytQueue.length)%ytQueue.length;
+  var it=ytQueue[ytIndex];
+  playYouTube(it.id,it.title,it.thumb,it.chan);
+}
+
+function ytResultsHtml(q){
+  return '<div class="note" style="border-color:var(--gold)">'
+    +'<div style="font-weight:900;font-size:16px;margin-bottom:6px">▶️ "'+esc(q)+'" — songs</div>'
+    +'<div style="margin-bottom:10px">Songs load aagala pa. Net check panni marupadiyum Thedu tap pannu.</div>'
+    +'<button type="button" class="sbtn on" data-ytopen="'+esc(q)+'" style="font-size:15px;padding:13px 20px">🔍 Marupadiyum thedu</button>'
+    +'</div><div class="ytApiList"></div>';
+}
+
+function renderYtItems(items,box){
+  ytQueue=items.map(function(i){
+    var th=i.snippet.thumbnails&&(i.snippet.thumbnails.high||i.snippet.thumbnails.medium||i.snippet.thumbnails.default);
+    return {id:i.id.videoId,title:dec(i.snippet.title),chan:dec(i.snippet.channelTitle),thumb:th?th.url:""};
+  });
+  var html='<h2>🎧 Songs — tap panna play aagum</h2>';
+  items.forEach(function(i,idx){
+    var th=i.snippet.thumbnails&&(i.snippet.thumbnails.medium||i.snippet.thumbnails.default);
+    html+='<button class="song" type="button" data-ytidx="'+idx+'">'
+      +'<span class="art">'+(th?'<img src="'+esc(th.url)+'" alt="" loading="lazy">':"▶")+'</span>'
+      +'<span class="meta"><span class="t">'+esc(dec(i.snippet.title))+'</span><br><span class="a">'+esc(dec(i.snippet.channelTitle))+'</span></span>'
+      +'<span class="dur">▶</span></button>';
+  });
+  box.innerHTML=html;
+}
+function ytApiSearch(q,box){
+  var key=ytKey(); if(!key||!box) return;
+  box.innerHTML='<div class="msg">'+esc(q)+'" songs theduren… 🔍</div>';
+  var cacheKey="am_ytcache2_"+q.toLowerCase();
+  try{ var cached=JSON.parse(localStorage.getItem(cacheKey)||"null");
+    if(cached&&Date.now()-cached.t<86400000){ renderYtItems(cached.items,box); return; } }catch(e){}
+  fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=20&q="+encodeURIComponent(q+" audio song")+"&key="+encodeURIComponent(key))
+  .then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error((d.error&&d.error.message)||"error"); return d; }); })
+  .then(function(d){
+    var items=(d.items||[]).filter(function(i){return i.id&&i.id.videoId;});
+    function score(i){ var t=(i.snippet.title||"").toLowerCase();
+      if(/audio song|official audio|lyrical|lyrics|jukebox/.test(t)) return 0;
+      if(/video song|full video|music video/.test(t)) return 2;
+      return 1; }
+    items.sort(function(a,b){return score(a)-score(b);});
+    if(!items.length){ box.innerHTML='<div class="msg">Indha song kidaikala 😕 Peru check panni marupadiyum thedu</div>'; return; }
+    try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),items:items})); }catch(e){}
+    ytQueue=items.map(function(i){
+      var th=i.snippet.thumbnails&&(i.snippet.thumbnails.high||i.snippet.thumbnails.medium||i.snippet.thumbnails.default);
+      return {id:i.id.videoId,title:dec(i.snippet.title),chan:dec(i.snippet.channelTitle),thumb:th?th.url:""};
+    });
+    var html='<h2>🎧 Songs — tap panna play aagum</h2>';
+    items.forEach(function(i,idx){
+      var th=i.snippet.thumbnails&&(i.snippet.thumbnails.medium||i.snippet.thumbnails.default);
+      html+='<button class="song" type="button" data-ytidx="'+idx+'">'
+        +'<span class="art">'+(th?'<img src="'+esc(th.url)+'" alt="" loading="lazy">':"▶")+'</span>'
+        +'<span class="meta"><span class="t">'+esc(dec(i.snippet.title))+'</span><br><span class="a">'+esc(dec(i.snippet.channelTitle))+'</span></span>'
+        +'<span class="dur">▶</span></button>';
+    });
+    box.innerHTML=html;
+  })
+  .catch(function(e){ box.innerHTML='<div class="msg">Songs load aagala 😕<br>Net slow-a irukalam. Konjam wait panni marupadiyum Thedu tap pannu.</div>'; });
+}
+document.addEventListener("click",function(e){
+  var open=e.target.closest("[data-ytopen]");
+  if(open){ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(open.getAttribute("data-ytopen")+" song"),"_blank"); return; }
+  var vid=e.target.closest("[data-ytidx]");
+  if(vid){
+    ytIndex=parseInt(vid.getAttribute("data-ytidx"),10);
+    var it=ytQueue[ytIndex];
+    if(it) playYouTube(it.id,it.title,it.thumb,it.chan);
+  }
+});
+
+document.getElementById("langChips").addEventListener("click",function(e){ document.body.classList.remove("searching");
+  var btn=e.target.closest(".chip"); if(!btn) return;
+  var chips=document.querySelectorAll(".chip");
+  chips.forEach(function(c){c.classList.remove("on");});
+  btn.classList.add("on");
+  document.getElementById("ytResults").innerHTML="";
+  var q=btn.getAttribute("data-q"), name=btn.getAttribute("data-name");
+  if(q==="__fav") loadFavs();
+  else if(q==="") loadTrending();
+  else loadSearch(q,name);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function doSearch(){
+  var q=document.getElementById("searchInput").value.trim();
+  if(!q){ toast("Song peru type pannu pa ✍️"); return; }
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+  loadSearch(q,'"'+q+'"');
+}
+document.getElementById("searchBtn").addEventListener("click",doSearch);
+document.getElementById("searchInput").addEventListener("keydown",function(e){ if(e.key==="Enter") doSearch(); });
+
+listEl.addEventListener("click",function(e){
+  if(e.target.closest("#loadMoreBtn")){ loadMore(); return; }
+  var btn=e.target.closest(".song"); if(!btn) return;
+  playAt(parseInt(btn.getAttribute("data-idx"),10));
+});
+
+
+var nativeMode=!!(window.AziiNative&&window.AziiNative.playFree);
+window.__aziiNativeState=function(playing,pos,dur){
+  document.getElementById("playBtn").textContent=playing?"⏸":"▶";
+  var np=document.getElementById("npPlay"); if(np) np.textContent=playing?"⏸":"▶";
+  document.getElementById("curT").textContent=fmt(pos);
+  if(dur){ document.getElementById("durT").textContent=fmt(dur); seek.value=Math.round(pos/dur*100); }
+};
+window.__aziiNativeEnded=function(){ next(true); };
+window.__aziiNativeIndex=function(idx){ if(idx>=0&&idx<tracks.length&&idx!==current){ current=idx; var tr=tracks[idx]; document.getElementById("pTitle").textContent=tr.title||"Song"; document.getElementById("pArtist").textContent=(tr.user&&tr.user.name)||"Unknown artist"; document.getElementById("durT").textContent=fmt(tr.duration); window.__aziiFreePlaying=true; document.getElementById("playBtn").textContent="⏸"; try{render();}catch(e){} } };
+document.getElementById("rewBtn").addEventListener("click",function(){
+  if(nativeMode) AziiNative.seekBy(-10); else audio.currentTime=Math.max(0,audio.currentTime-10);
+});
+document.getElementById("fwdBtn").addEventListener("click",function(){
+  if(nativeMode) AziiNative.seekBy(10); else audio.currentTime=audio.currentTime+10;
+});
+
+function playAt(idx){ ytWant=false; var mp=document.getElementById('miniPlayer'); if(mp) mp.style.display='none'; document.getElementById('player').style.display='block'; if(window.ytPlayer&&ytPlayer.pauseVideo) try{ytPlayer.pauseVideo();}catch(e){}
+  if(idx<0||idx>=tracks.length) return;
+  current=idx; errCount=0;
+  var tr=tracks[idx];
+  document.getElementById("pTitle").textContent=tr.title||"Song";
+  document.getElementById("pArtist").textContent=(tr.user&&tr.user.name)||"Unknown artist";
+  document.getElementById("durT").textContent=fmt(tr.duration);
+  updateFavBtn(); render(); setSongTheme(tr); syncNowPlaying();
+  if(nativeMode){
+    window.__aziiFreePlaying=true;
+    try{ audio.pause(); }catch(e){}
+    var art=tr.artwork&&(tr.artwork["480x480"]||tr.artwork["150x150"])||"";
+    try{ if(AziiNative.setQueue) AziiNative.setQueue(JSON.stringify(tracks.map(function(x){return{id:String(x.id),title:x.title||"Song",artist:(x.user&&x.user.name)||"",thumb:(x.artwork&&(x.artwork["480x480"]||x.artwork["150x150"]))||""};})),idx); }catch(e){}
+    AziiNative.playFree(String(tr.id),tr.title||"Song",(tr.user&&tr.user.name)||"",art);
+    document.getElementById("playBtn").textContent="⏸";
+    toast("▶ "+(tr.title||"Song"));
+    return;
+  }
+  audio.src=streamUrl(tr.id);
+  audio.play().then(function(){ toast("▶ "+(tr.title||"Song")); })
+  .catch(function(){ toast("Song load aagudhu… oru second 🎵"); });
+}
+function next(auto){
+  if(!tracks.length){ toast("First oru song select pannu 🎵"); return; }
+  if(auto&&loopMode===2){ if(nativeMode){ playAt(current); } else { audio.currentTime=0; audio.play(); } return; }
+  var n;
+  if(shuffle&&tracks.length>1){ do{ n=Math.floor(Math.random()*tracks.length); }while(n===current); }
+  else{
+    n=current+1;
+    if(n>=tracks.length){
+      if(auto&&loopMode===0){ toast("Playlist mudinjiduchu ✅"); document.getElementById("playBtn").textContent="▶"; return; }
+      n=0;
+    }
+  }
+  playAt(n);
+}
+function prev(){
+  if(!tracks.length) return;
+  if(nativeMode){ playAt(current-1<0?tracks.length-1:current-1); return; }
+  if(audio.currentTime>4){ audio.currentTime=0; return; }
+  playAt(current-1<0?tracks.length-1:current-1);
+}
+document.getElementById("nextBtn").addEventListener("click",function(){next(false);});
+document.getElementById("prevBtn").addEventListener("click",prev);
+document.getElementById("playBtn").addEventListener("click",function(){
+  if(current<0){ if(tracks.length) playAt(0); else toast("Songs load aagatum pa 🎵"); return; }
+  if(nativeMode){
+    if(window.__aziiFreePlaying){ window.__aziiFreePlaying=false; AziiNative.pauseFree(); document.getElementById("playBtn").textContent="▶"; }
+    else { window.__aziiFreePlaying=true; AziiNative.resumeFree(); document.getElementById("playBtn").textContent="⏸"; }
+    return;
+  }
+  if(audio.paused){ window.__aziiFreePlaying=true; audio.play(); } else { window.__aziiFreePlaying=false; audio.pause(); }
+});
+audio.addEventListener("play",function(){document.getElementById("playBtn").textContent="⏸";});
+audio.addEventListener("pause",function(){document.getElementById("playBtn").textContent="▶";});
+audio.addEventListener("ended",function(){ next(true); });
+audio.addEventListener("error",function(){
+  if(current<0) return;
+  errCount++;
+  if(errCount===1){
+    var tr=tracks[current];
+    audio.src=HOSTS[1]+"/v1/tracks/"+encodeURIComponent(tr.id)+"/stream?app_name="+APP;
+    audio.play().catch(function(){});
+    toast("Vera server-la try panren… 🔄");
+  }else{
+    toast("Indha song load aagala, adutha song ▶");
+    setTimeout(function(){ next(false); },600);
+  }
+});
+var seek=document.getElementById("seek");
+audio.addEventListener("timeupdate",function(){
+  document.getElementById("curT").textContent=fmt(audio.currentTime);
+  if(audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*100);
+});
+audio.addEventListener("loadedmetadata",function(){ document.getElementById("durT").textContent=fmt(audio.duration); });
+seek.addEventListener("input",function(){
+  var durTxt=document.getElementById("durT").textContent.split(":");
+  var dur=durTxt.length===2?(+durTxt[0]*60+ +durTxt[1]):0;
+  if(nativeMode&&dur) AziiNative.seekFree(seek.value/100*dur);
+  else if(audio.duration) audio.currentTime=seek.value/100*audio.duration;
+});
+
+var shuffleBtn=document.getElementById("shuffleBtn");
+shuffleBtn.addEventListener("click",function(){
+  shuffle=!shuffle;
+  shuffleBtn.textContent="🔀 Shuffle "+(shuffle?"ON":"OFF");
+  shuffleBtn.classList.toggle("on",shuffle);
+  toast("Shuffle "+(shuffle?"ON 🔀":"OFF"));
+});
+var loopBtn=document.getElementById("loopBtn");
+loopBtn.addEventListener("click",function(){
+  loopMode=(loopMode+1)%3;
+  var labels=["OFF","ALL 🔁","ONE 🔂"];
+  loopBtn.textContent="🔁 Loop "+labels[loopMode];
+  loopBtn.classList.toggle("on",loopMode>0);
+  toast(loopMode===0?"Loop OFF":loopMode===1?"Loop ALL — playlist auto repeat 🔁":"Loop ONE — ore song repeat 🔂");
+});
+function isFav(id){ return favs.some(function(f){return f.id===id;}); }
+function updateFavBtn(){
+  var b=document.getElementById("favBtn");
+  var on=current>=0&&tracks[current]&&isFav(tracks[current].id);
+  b.textContent=on?"❤️ Favourite":"🤍 Favourite";
+  b.classList.toggle("on",!!on);
+}
+document.getElementById("favBtn").addEventListener("click",function(){
+  if(current<0||!tracks[current]){ toast("First oru song play pannu 🎵"); return; }
+  var tr=tracks[current];
+  if(isFav(tr.id)){ favs=favs.filter(function(f){return f.id!==tr.id;}); toast("Favourite remove panniten 🤍"); }
+  else{ favs.unshift(tr); toast("Favourite add panniten ❤️"); }
+  try{ localStorage.setItem("am_favs",JSON.stringify(favs)); }catch(e){}
+  updateFavBtn();
+});
+var sleepBtn=document.getElementById("sleepBtn");
+sleepBtn.addEventListener("click",function(){
+  var opts=[0,15,30,60];
+  sleepMin=opts[(opts.indexOf(sleepMin)+1)%opts.length];
+  clearTimeout(sleepTimer);
+  sleepBtn.textContent="🌙 Sleep "+(sleepMin?sleepMin+" min":"OFF");
+  sleepBtn.classList.toggle("on",sleepMin>0);
+  if(sleepMin){ sleepTimer=setTimeout(function(){ audio.pause(); toast("Sleep timer — music stop 🌙"); },sleepMin*60000); toast("Sleep timer "+sleepMin+" minutes 🌙"); }
+  else toast("Sleep timer OFF");
+});
+
+/* Tabs */
+var tabFree=document.getElementById("tabFree"), tabYt=document.getElementById("tabYt");
+tabFree.addEventListener("click",function(){
+  tabFree.classList.add("on"); tabYt.classList.remove("on");
+  document.getElementById("freeSec").style.display=""; document.getElementById("ytSec").style.display="";
+  document.body.style.paddingBottom="240px";
+});
+tabYt.addEventListener("click",function(){
+  tabYt.classList.add("on"); tabFree.classList.remove("on");
+  document.getElementById("freeSec").style.display=""; document.getElementById("ytSec").style.display="";
+  document.body.style.paddingBottom="240px";
+});
+
+/* YouTube */
+function ytId(url){
+  url=String(url||"").trim();
+  var m=url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url;
+  return null;
+}
+document.getElementById("ytPlay").addEventListener("click",function(){
+  var id=ytId(document.getElementById("ytInput").value);
+  if(!id){ toast("Sariyaana song link paste pannu pa 🔗"); return; }
+  ytQueue=[]; ytIndex=-1;
+  playYouTube(id,"Song","https://i.ytimg.com/vi/"+id+"/hqdefault.jpg","");
+  fetch("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v="+id+"&format=json")
+  .then(function(r){return r.json();})
+  .then(function(d){
+    var t=document.querySelector("#audioHead .at"), a=document.querySelector("#audioHead .as");
+    if(t&&d.title) t.textContent=d.title;
+    if(a&&d.author_name) a.textContent=d.author_name;
+  }).catch(function(){});
+});
+function doYtSearch(){ document.body.classList.add('searching');
+  var q=document.getElementById("ytSearchInput").value.trim();
+  if(!q){ toast("Song peru type pannu pa ✍️"); return; }
+  var box=document.getElementById("ytSearchResults");
+  box.innerHTML=ytKey()?'<div class="ytApiList"></div>':ytResultsHtml(q);
+  ytApiSearch(q,box.querySelector(".ytApiList"));
+}
+document.getElementById("ytSearchBtn").addEventListener("click",doYtSearch);
+document.getElementById("ytSearchInput").addEventListener("keydown",function(e){ if(e.key==="Enter") doYtSearch(); });
+var quick=["Latest Tamil songs","Anirudh songs","A R Rahman songs","Ilaiyajaa songs","Harris Jayaraj songs","Yuvan songs","Latest Hindi songs","Latest Malayalam songs","Latest Telugu songs","Latest Kannada songs","Latest Punjabi songs","English pop songs"];
+var qb=document.getElementById("quickBtns");
+quick.forEach(function(q){
+  var b=document.createElement("button"); b.type="button"; b.textContent="🔍 "+q;
+  b.addEventListener("click",function(){ document.getElementById("ytSearchInput").value=q; doYtSearch(); });
+  qb.appendChild(b);
+});
+
+/* --- All design updates --- */
+function setAccent(hue){
+  document.documentElement.style.setProperty("--acc","hsl("+hue+",90%,62%)");
+  document.documentElement.style.setProperty("--acc2","hsl("+((hue+45)%360)+",85%,58%)");
+}
+function setSongTheme(tr){
+  var title=(tr&&tr.title)||"song", hash=0;
+  for(var i=0;i<title.length;i++) hash=(hash*31+title.charCodeAt(i))%360;
+  var art=tr&&tr.artwork&&(tr.artwork["480x480"]||tr.artwork["150x150"]);
+  if(!art){ setAccent(hash); return; }
+  var img=new Image(); img.crossOrigin="anonymous";
+  img.onload=function(){
+    try{
+      var c=document.createElement("canvas"); c.width=c.height=24;
+      var x=c.getContext("2d"); x.drawImage(img,0,0,24,24);
+      var d=x.getImageData(0,0,24,24).data, r=0,g=0,b=0,n=0;
+      for(var j=0;j<d.length;j+=16){ r+=d[j]; g+=d[j+1]; b+=d[j+2]; n++; }
+      r/=n; g/=n; b/=n;
+      var mx=Math.max(r,g,b), mn=Math.min(r,g,b), hue=hash;
+      if(mx-mn>18){
+        if(mx===r) hue=60*(((g-b)/(mx-mn))%6);
+        else if(mx===g) hue=60*((b-r)/(mx-mn)+2);
+        else hue=60*((r-g)/(mx-mn)+4);
+        if(hue<0) hue+=360;
+      }
+      setAccent(Math.round(hue));
+    }catch(e){ setAccent(hash); }
+  };
+  img.onerror=function(){ setAccent(hash); };
+  img.src=art;
+}
+document.getElementById("homeCards").addEventListener("click",function(e){
+  var card=e.target.closest(".hcard"); if(!card) return;
+  var chip=document.querySelector('.chip[data-q="'+card.getAttribute("data-q")+'"]');
+  if(chip) chip.click();
+});
+function syncNowPlaying(){
+  var tr=tracks[current]; if(!tr) return;
+  document.getElementById("npTitle").textContent=tr.title||"Song";
+  document.getElementById("npArtist").textContent=(tr.user&&tr.user.name)||"Unknown artist";
+  var art=tr.artwork&&(tr.artwork["480x480"]||tr.artwork["150x150"]);
+  var im=document.getElementById("npArt");
+  if(art){ im.src=art; im.style.display=""; } else { im.removeAttribute("src"); }
+  document.getElementById("npDur").textContent=fmt(tr.duration);
+}
+function openNowPlaying(){
+  if(current<0){ toast("First oru song select pannu 🎵"); return; }
+  syncNowPlaying();
+  document.getElementById("nowPlaying").classList.add("open");
+}
+document.getElementById("expandBtn").addEventListener("click",openNowPlaying);
+document.getElementById("pTitle").addEventListener("click",openNowPlaying);
+document.getElementById("npClose").addEventListener("click",function(){
+  document.getElementById("nowPlaying").classList.remove("open");
+});
+document.getElementById("nowPlaying").addEventListener("click",function(e){
+  if(e.target.id==="nowPlaying") e.target.classList.remove("open");
+});
+document.getElementById("npPlay").addEventListener("click",function(){
+  if(audio.paused){ window.__aziiFreePlaying=true; audio.play(); } else { window.__aziiFreePlaying=false; audio.pause(); }
+});
+document.getElementById("npNext").addEventListener("click",function(){ next(false); });
+document.getElementById("npPrev").addEventListener("click",prev);
+document.getElementById("npSeek").addEventListener("input",function(){
+  if(audio.duration) audio.currentTime=this.value/100*audio.duration;
+});
+audio.addEventListener("play",function(){ document.getElementById("npPlay").textContent="⏸"; });
+audio.addEventListener("pause",function(){ document.getElementById("npPlay").textContent="▶"; });
+audio.addEventListener("timeupdate",function(){
+  document.getElementById("npCur").textContent=fmt(audio.currentTime);
+  if(audio.duration) document.getElementById("npSeek").value=audio.currentTime/audio.duration*100;
+});
+
+/* --- Theme picker: all themes inside --- */
+var THEMES=[
+ {id:"purple",name:"Premium Purple",desc:"Liquid glass",bg:"linear-gradient(135deg,#ff4d8d,#7c3aed)",acc:"#ff4d8d",acc2:"#8b5cf6"},
+ {id:"apple",name:"Apple Clean",desc:"White + red",bg:"linear-gradient(135deg,#ffffff,#ffd7dd)",acc:"#fa2d48",acc2:"#ff6482"},
+ {id:"spotify",name:"Spotify Clean",desc:"Black + green",bg:"linear-gradient(135deg,#1ed760,#063d1e)",acc:"#1ed760",acc2:"#1db954"},
+ {id:"neon",name:"Neon Cyberpunk",desc:"Cyan + magenta",bg:"linear-gradient(135deg,#00e5ff,#ff00c8)",acc:"#00e5ff",acc2:"#ff00c8"},
+ {id:"pastel",name:"Soft Pastel",desc:"Dream light",bg:"linear-gradient(135deg,#ffb3d9,#b8c6ff)",acc:"#e754a8",acc2:"#8b7cf6"},
+ {id:"cinema",name:"Cinema Poster",desc:"Red + gold",bg:"linear-gradient(135deg,#dc2626,#f59e0b)",acc:"#f5c542",acc2:"#dc2626"},
+ {id:"minimal",name:"Purple Minimal",desc:"Clean + neat",bg:"linear-gradient(135deg,#3b2a6d,#17102b)",acc:"#a78bfa",acc2:"#7c3aed"}
+];
+function applyTheme(id,announce){
+  var t=THEMES.filter(function(x){return x.id===id;})[0]||THEMES[0];
+  document.body.setAttribute("data-theme",t.id);
+  document.documentElement.style.setProperty("--acc",t.acc);
+  document.documentElement.style.setProperty("--acc2",t.acc2);
+  try{ localStorage.setItem("am_theme",t.id); }catch(e){}
+  document.querySelectorAll(".topt").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-theme-id")===t.id);
+  });
+  if(announce) toast("🎨 "+t.name+" theme");
+}
+var themeGrid=document.getElementById("themeGrid");
+THEMES.forEach(function(t){
+  var b=document.createElement("button");
+  b.type="button"; b.className="topt"; b.setAttribute("data-theme-id",t.id);
+  b.style.background=t.bg;
+  if(t.id==="apple"||t.id==="pastel") b.style.color="#3b2a5d";
+  b.innerHTML=esc(t.name)+"<small>"+esc(t.desc)+"</small>";
+  b.addEventListener("click",function(){ applyTheme(t.id,true); });
+  themeGrid.appendChild(b);
+});
+document.getElementById("themeBtn").addEventListener("click",function(){
+  document.getElementById("themeSheet").classList.add("open");
+});
+document.getElementById("tsClose").addEventListener("click",function(){
+  document.getElementById("themeSheet").classList.remove("open");
+});
+document.getElementById("themeSheet").addEventListener("click",function(e){
+  if(e.target.id==="themeSheet") e.target.classList.remove("open");
+});
+var savedTheme="purple";
+try{ savedTheme=localStorage.getItem("am_theme")||"purple"; }catch(e){}
+applyTheme(savedTheme,false);
+
+/* --- Font picker: all fonts inside --- */
+var FONTS=[
+ {id:"jakarta",name:"Azii Premium",desc:"Sora + Jakarta • Default",family:"'Sora',sans-serif"},
+ {id:"poppins",name:"Poppins Modern",desc:"Round premium",family:"'Poppins',sans-serif"},
+ {id:"inter",name:"Inter Clean",desc:"Neat professional",family:"'Inter',sans-serif"},
+ {id:"luxury",name:"Luxury Heading",desc:"Playfair + Poppins",family:"'Playfair Display',serif"},
+ {id:"baloo",name:"Baloo Cute Bold",desc:"Cute friendly",family:"'Baloo 2',sans-serif"},
+ {id:"space",name:"Space Tech",desc:"Tech mass",family:"'Space Grotesk',sans-serif"}
+];
+function applyFont(id,announce){
+  var f=FONTS.filter(function(x){return x.id===id;})[0]||FONTS[0];
+  document.body.setAttribute("data-font",f.id);
+  try{ localStorage.setItem("am_font2",f.id); }catch(e){}
+  document.querySelectorAll(".fopt").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-font-id")===f.id);
+  });
+  if(announce) toast("🔤 "+f.name+" font");
+}
+var fontGrid=document.getElementById("fontGrid");
+FONTS.forEach(function(f){
+  var b=document.createElement("button");
+  b.type="button"; b.className="fopt"; b.setAttribute("data-font-id",f.id);
+  b.style.fontFamily=f.family;
+  b.innerHTML=esc(f.name)+"<small>"+esc(f.desc)+" • Azii Music</small>";
+  b.addEventListener("click",function(){ applyFont(f.id,true); });
+  fontGrid.appendChild(b);
+});
+var savedFont="jakarta";
+try{ savedFont=localStorage.getItem("am_font2")||"jakarta"; }catch(e){}
+applyFont(savedFont,false);
+
+/* --- Playlist, Recent, Lyrics, Queue, Install --- */
+function loadStore(key){ try{ return JSON.parse(localStorage.getItem(key)||"[]"); }catch(e){ return []; } }
+function saveStore(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+var playlist=loadStore("am_playlist"), recent=loadStore("am_recent");
+function renderRecent(){
+  var sec=document.getElementById("recentSec"), row=document.getElementById("recentRow");
+  if(!recent.length){ sec.style.display="none"; return; }
+  sec.style.display="block"; row.innerHTML="";
+  recent.forEach(function(tr,idx){
+    var art=tr.artwork&&(tr.artwork["480x480"]||tr.artwork["150x150"]);
+    var b=document.createElement("button"); b.type="button"; b.className="rcard";
+    b.innerHTML=(art?'<img src="'+esc(art)+'" alt="">':'<img alt="">')
+      +'<div class="rt">'+esc(tr.title||"Song")+'</div><div class="ra">'+esc((tr.user&&tr.user.name)||"")+'</div>';
+    b.addEventListener("click",function(){
+      tracks=recent.slice(); mode={type:"recent",q:"",name:"Recently Played",offset:0,more:false};
+      titleEl.textContent="🕘 Recently Played"; playAt(idx);
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    row.appendChild(b);
+  });
+}
+var _origPlayAt=playAt;
+playAt=function(idx){
+  _origPlayAt(idx);
+  var tr=tracks[idx]; if(!tr) return;
+  recent=[tr].concat(recent.filter(function(r){return r.id!==tr.id;})).slice(0,20);
+  saveStore("am_recent",recent); renderRecent();
+  document.getElementById("npLyrics").style.display="none";
+};
+document.getElementById("addPlaylistBtn").addEventListener("click",function(){
+  if(current<0||!tracks[current]){ toast("First oru song play pannu 🎵"); return; }
+  var tr=tracks[current];
+  if(playlist.some(function(x){return x.id===tr.id;})){ toast("Indha song playlist-la already iruku 🎧"); return; }
+  playlist.unshift(tr); saveStore("am_playlist",playlist);
+  toast("En Playlist-la add panniten 🎧 "+playlist.length+" songs");
+});
+document.addEventListener("click",function(e){
+  var chip=e.target.closest('.chip[data-q="__playlist"]');
+  if(!chip) return;
+  e.stopPropagation();
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+  chip.classList.add("on");
+  document.getElementById("ytResults").innerHTML="";
+  mode={type:"playlist",q:"",name:"En Playlist",offset:0,more:false};
+  titleEl.textContent="🎧 En Playlist";
+  tracks=playlist.slice(); current=-1; render();
+  toast(playlist.length?("En Playlist — "+playlist.length+" songs 🎧"):"Playlist empty pa — song play panni ➕ Playlist touch pannu");
+  window.scrollTo({top:0,behavior:"smooth"});
+},true);
+document.getElementById("lyricsBtn").addEventListener("click",function(){
+  var box=document.getElementById("npLyrics");
+  if(box.style.display==="block"){ box.style.display="none"; return; }
+  var tr=tracks[current];
+  if(!tr){ toast("First oru song play pannu 🎵"); return; }
+  box.style.display="block"; box.textContent="Lyrics theduren… 🎤";
+  var q=encodeURIComponent((tr.title||"")+" "+((tr.user&&tr.user.name)||""));
+  fetch("https://lrclib.net/api/search?q="+q)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var hit=(d||[]).filter(function(x){return x.plainLyrics;})[0];
+      box.textContent=hit?hit.plainLyrics:"Indha song-ku lyrics kidaikala pa 😕 Vera song try pannu.";
+    })
+    .catch(function(){ box.textContent="Lyrics load aagala pa 😕 Internet check pannu."; });
+});
+function renderQueue(){
+  var list=document.getElementById("queueList"); list.innerHTML="";
+  if(!tracks.length){ list.innerHTML='<div class="msg">Queue empty pa 🎵</div>'; return; }
+  tracks.slice(0,50).forEach(function(tr,idx){
+    var b=document.createElement("button"); b.type="button";
+    b.className="qitem"+(idx===current?" now":"");
+    b.innerHTML="<span>"+(idx===current?"▶":"♪")+"</span><span style='flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>"
+      +esc(tr.title||"Song")+"<br><small style='opacity:.8'>"+esc((tr.user&&tr.user.name)||"")+"</small></span><span>"+fmt(tr.duration)+"</span>";
+    b.addEventListener("click",function(){
+      document.getElementById("queueSheet").classList.remove("open"); playAt(idx);
+    });
+    list.appendChild(b);
+  });
+}
+document.getElementById("queueBtn").addEventListener("click",function(){
+  renderQueue(); document.getElementById("queueSheet").classList.add("open");
+});
+document.getElementById("qClose").addEventListener("click",function(){
+  document.getElementById("queueSheet").classList.remove("open");
+});
+document.getElementById("queueSheet").addEventListener("click",function(e){
+  if(e.target.id==="queueSheet") e.target.classList.remove("open");
+});
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); deferredInstall=e;
+  document.getElementById("installBtn").style.display="";
+});
+document.getElementById("installBtn").addEventListener("click",function(){
+  if(!deferredInstall){ toast("Browser menu-la Install / Add to Home Screen select pannu 📲"); return; }
+  deferredInstall.prompt();
+  deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+});
+renderRecent();
+
+/* --- Voice, Mood, Radio, Share, Movies --- */
+document.getElementById("voiceBtn").addEventListener("click",function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast("Indha browser-la voice search illa pa 🎤 Chrome-la try pannu"); return; }
+  var rec=new SR(); rec.lang="en-IN"; rec.interimResults=false;
+  toast("🎤 Pesu pa… song peru sollu");
+  rec.onresult=function(e){
+    var text=e.results[0][0].transcript;
+    document.getElementById("searchInput").value=text; document.getElementById("ytSearchInput").value=text;
+    toast("🔍 "+text); doSearch(); doYtSearch();
+  };
+  rec.onerror=function(){ toast("Voice puriyala pa 😕 Marupadiyum try pannu"); };
+  rec.start();
+});
+var moods=[["😄 Happy","happy"],["😢 Sad","sad"],["😌 Chill","chill"],["🏋️ Workout","workout"],["❤️ Romantic","romantic"],["🌙 Night Drive","night"]];
+var moodBox=document.getElementById("moodBtns");
+moods.forEach(function(m){
+  var b=document.createElement("button"); b.type="button"; b.textContent=m[0];
+  b.addEventListener("click",function(){
+    document.getElementById("searchInput").value=m[1]; doSearch();
+    window.scrollTo({top:document.getElementById("listTitle").offsetTop-90,behavior:"smooth"});
+  });
+  moodBox.appendChild(b);
+});
+var movies=["Leo","Jailer","GOAT","Vettaiyan","Amaran","Maharaja","Manjummel Boys","Aavesham"];
+var movieBox=document.getElementById("movieBtns");
+movies.forEach(function(m){
+  var b=document.createElement("button"); b.type="button"; b.textContent="🎬 "+m;
+  b.addEventListener("click",function(){
+    document.getElementById("tabYt").click();
+    document.getElementById("ytSearchInput").value=m+" movie songs";
+    doYtSearch();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  movieBox.appendChild(b);
+});
+document.getElementById("radioBtn").addEventListener("click",function(){
+  var tr=tracks[current];
+  var q=tr?(((tr.user&&tr.user.name)||"")+" songs"):"tamil songs";
+  shuffle=true;
+  var sb=document.getElementById("shuffleBtn");
+  sb.textContent="🔀 Shuffle ON"; sb.classList.add("on");
+  toast("📻 Radio mode — adhe maari songs varum");
+  loadSearch(q,"📻 Radio");
+  setTimeout(function(){ if(tracks.length) playAt(Math.floor(Math.random()*Math.min(tracks.length,20))); },3500);
+});
+document.getElementById("shareBtn").addEventListener("click",function(){
+  var tr=tracks[current];
+  var text=tr?("🎵 "+(tr.title||"Song")+" — "+((tr.user&&tr.user.name)||"")+"\nAzii Music-la kelu: https://ashik-free-music-ashik-177a.vercel.app")
+             :"🎵 Azii Music — free songs, no ads: https://ashik-free-music-ashik-177a.vercel.app";
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+});
+
+/* --- Speed, Crossfade, Daily Mix, Charts, History --- */
+var speedRates=[1,1.25,1.5,0.75], speedIdx=0, crossfade=false;
+document.getElementById("speedBtn").addEventListener("click",function(){
+  speedIdx=(speedIdx+1)%speedRates.length;
+  audio.playbackRate=speedRates[speedIdx];
+  this.textContent="⏩ Speed "+speedRates[speedIdx]+"x";
+  this.classList.toggle("on",speedRates[speedIdx]!==1);
+  toast("Speed "+speedRates[speedIdx]+"x ⏩");
+});
+document.getElementById("fadeBtn").addEventListener("click",function(){
+  crossfade=!crossfade;
+  this.textContent="🎚️ Crossfade "+(crossfade?"ON":"OFF");
+  this.classList.toggle("on",crossfade);
+  if(!crossfade) audio.volume=1;
+  toast(crossfade?"Crossfade ON — smooth-a song maarum 🎚️":"Crossfade OFF");
+});
+audio.addEventListener("timeupdate",function(){
+  if(audio.playbackRate!==speedRates[speedIdx]) audio.playbackRate=speedRates[speedIdx];
+  if(!crossfade||!audio.duration) return;
+  var remain=audio.duration-audio.currentTime;
+  if(remain<4) audio.volume=Math.max(0.08,remain/4);
+  else if(audio.currentTime<3) audio.volume=Math.min(1,0.25+audio.currentTime/3);
+  else audio.volume=1;
+});
+var charts=[["🌅 Daily Mix","daily"],["🏆 Tamil Top 50","tamil"],["🇮🇳 India Top 50","hindi"],["🌍 Global Top 50","english"]];
+var chartBox=document.getElementById("chartBtns");
+charts.forEach(function(c){
+  var b=document.createElement("button"); b.type="button"; b.textContent=c[0];
+  b.addEventListener("click",function(){
+    if(c[1]==="daily"){
+      var seed=new Date().toDateString();
+      var pool=recent.concat(playlist).concat(favs);
+      var q=pool.length?((((pool[seed.length%pool.length].user||{}).name)||"tamil")+" songs"):"tamil songs";
+      shuffle=true;
+      var sb=document.getElementById("shuffleBtn"); sb.textContent="🔀 Shuffle ON"; sb.classList.add("on");
+      loadSearch(q,"🌅 Daily Mix");
+      toast("🌅 Daily Mix ready — shuffle-la kelu");
+    }else{
+      document.getElementById("searchInput").value=c[1]; doSearch();
+    }
+    window.scrollTo({top:document.getElementById("listTitle").offsetTop-90,behavior:"smooth"});
+  });
+  chartBox.appendChild(b);
+});
+var searchHistory=loadStore("am_history");
+function renderHistory(){
+  var row=document.getElementById("historyRow"); row.innerHTML="";
+  if(!searchHistory.length){ row.style.display="none"; return; }
+  row.style.display="flex";
+  var label=document.createElement("span");
+  label.textContent="🕘 History:"; label.style.cssText="align-self:center;font-weight:800;font-size:13px;opacity:.85";
+  row.appendChild(label);
+  searchHistory.slice(0,8).forEach(function(q){
+    var b=document.createElement("button"); b.type="button"; b.textContent=q;
+    b.addEventListener("click",function(){
+      document.getElementById("searchInput").value=q; doSearch();
+    });
+    row.appendChild(b);
+  });
+  var clear=document.createElement("button"); clear.type="button"; clear.textContent="✕ Clear";
+  clear.addEventListener("click",function(){
+    searchHistory=[]; saveStore("am_history",searchHistory); renderHistory();
+  });
+  row.appendChild(clear);
+}
+var _origDoSearch=doSearch;
+doSearch=function(){
+  var q=document.getElementById("searchInput").value.trim();
+  if(q){
+    searchHistory=[q].concat(searchHistory.filter(function(x){return x.toLowerCase()!==q.toLowerCase();})).slice(0,12);
+    saveStore("am_history",searchHistory); renderHistory();
+  }
+  _origDoSearch();
+};
+renderHistory();
+
+function saveHistory(q){
+  q=(q||"").trim(); if(!q) return;
+  searchHistory=[q].concat(searchHistory.filter(function(x){return x.toLowerCase()!==q.toLowerCase();})).slice(0,12);
+  saveStore("am_history",searchHistory); renderHistory();
+}
+document.getElementById("searchBtn").addEventListener("click",function(){
+  saveHistory(document.getElementById("searchInput").value);
+},true);
+document.getElementById("searchInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter") saveHistory(this.value);
+},true);
+
+/* --- Logo picker: all logos inside --- */
+function logoSvg(inner){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#g)"/>'+inner+'</svg>';
+}
+var LOGOS=[
+ {id:"aplay",name:"1 A Play",svg:logoSvg('<path d="M256 105 L405 407 H335 L256 235 L177 407 H107 Z" fill="#fff"/><path d="M232 300 L300 342 L232 384 Z" fill="#ff4d8d"/>')},
+ {id:"headphone",name:"2 Headphone A",svg:logoSvg('<path d="M130 300 v-45 a126 126 0 0 1 252 0 v45" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/><rect x="100" y="285" width="58" height="105" rx="28" fill="#fff"/><rect x="354" y="285" width="58" height="105" rx="28" fill="#fff"/><path d="M256 205 L350 405 H300 L256 305 L212 405 H162 Z" fill="#fff"/>')},
+ {id:"note",name:"3 Music Note",svg:logoSvg('<path d="M205 365 V150 l170-38 v205" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 205 l170-38" stroke="#fff" stroke-width="30"/><ellipse cx="168" cy="372" rx="52" ry="40" fill="#fff"/><ellipse cx="338" cy="324" rx="52" ry="40" fill="#fff"/>')},
+ {id:"vinyl",name:"4 Vinyl",svg:logoSvg('<circle cx="256" cy="256" r="165" fill="#140722"/><circle cx="256" cy="256" r="132" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><circle cx="256" cy="256" r="76" fill="#ff4d8d"/><path d="M232 218 L302 256 L232 294 Z" fill="#fff"/>')},
+ {id:"eq",name:"5 Equalizer",svg:logoSvg('<g fill="#fff"><rect x="118" y="130" width="42" height="252" rx="21"/><rect x="190" y="175" width="42" height="162" rx="21"/><rect x="262" y="205" width="42" height="102" rx="21"/><rect x="334" y="232" width="42" height="48" rx="21"/></g>')}
+];
+function applyLogo(id,announce){
+  var l=LOGOS.filter(function(x){return x.id===id;})[0]||LOGOS[0];
+  document.getElementById("logoIcon").innerHTML=l.svg;
+  var fav=document.getElementById("favicon");
+  if(fav) fav.href="data:image/svg+xml,"+encodeURIComponent(l.svg);
+  try{ localStorage.setItem("am_logo",l.id); }catch(e){}
+  document.querySelectorAll(".lopt").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-logo-id")===l.id);
+  });
+  if(announce) toast("🎵 "+l.name+" logo");
+}
+var logoGrid=document.getElementById("logoGrid");
+LOGOS.forEach(function(l){
+  var b=document.createElement("button");
+  b.type="button"; b.className="lopt"; b.setAttribute("data-logo-id",l.id);
+  b.innerHTML=l.svg+esc(l.name);
+  b.addEventListener("click",function(){ applyLogo(l.id,true); });
+  logoGrid.appendChild(b);
+});
+var savedLogo="aplay";
+try{ savedLogo=localStorage.getItem("am_logo")||"aplay"; }catch(e){}
+applyLogo(savedLogo,false);
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+
+/* --- Lock-screen / background playback controls --- */
+function updateMediaSession(){
+  if(!("mediaSession" in navigator)) return;
+  var t=queue[qIndex]; if(!t) return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:t.title||"Azii Music", artist:t.artist||"Azii Music", album:"Azii Music",
+      artwork:t.art?[{src:t.art,sizes:"480x480",type:"image/jpeg"}]:[]
+    });
+    navigator.mediaSession.playbackState=audio.paused?"paused":"playing";
+    navigator.mediaSession.setActionHandler("play",function(){ audio.play(); });
+    navigator.mediaSession.setActionHandler("pause",function(){ audio.pause(); });
+    navigator.mediaSession.setActionHandler("nexttrack",function(){ nextTrack(false); });
+    navigator.mediaSession.setActionHandler("previoustrack",function(){ prevTrack(); });
+    navigator.mediaSession.setActionHandler("seekto",function(d){ if(d.seekTime!=null) audio.currentTime=d.seekTime; });
+  }catch(e){}
+}
+audio.addEventListener("play",updateMediaSession);
+audio.addEventListener("pause",updateMediaSession);
+audio.addEventListener("loadedmetadata",updateMediaSession);
+
+/* --- One search field for everything --- */
+document.getElementById("ytSearchBtn").addEventListener("click",function(){
+  var q=document.getElementById("ytSearchInput").value.trim();
+  if(q){ document.getElementById("searchInput").value=q; doSearch(); }
+});
+document.getElementById("ytSearchInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ var q=this.value.trim(); if(q){ document.getElementById("searchInput").value=q; doSearch(); } }
+});
+document.getElementById("searchBtn").addEventListener("click",function(){
+  var q=document.getElementById("searchInput").value.trim();
+  if(q){ document.getElementById("ytSearchInput").value=q; doYtSearch(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+
+document.getElementById("voiceBtn2").addEventListener("click",function(){ document.getElementById("voiceBtn").click(); });
+/* --- Mini player popup --- */
+document.getElementById("miniPlayer").addEventListener("click",function(){
+  var head=document.getElementById("audioHead");
+  head.style.display="block";
+  
+});
+document.getElementById("miniPlay").addEventListener("click",function(e){
+  e.stopPropagation();
+  var b=document.getElementById("ytPlayBtn"); if(b) b.click();
+});
+document.getElementById("miniNext").addEventListener("click",function(e){ e.stopPropagation(); ytNext(1); });
+document.getElementById("miniPrev").addEventListener("click",function(e){ e.stopPropagation(); ytNext(-1); });
+setInterval(function(){
+  var b=document.getElementById("ytPlayBtn"), m=document.getElementById("miniPlay");
+  if(b&&m) m.textContent=b.textContent;
+},600);
+
+/* --- Bottom menu --- */
+document.getElementById("navHome").addEventListener("click",function(){ document.body.classList.remove("searching");
+  document.getElementById("ytSearchResults").innerHTML="";
+  document.getElementById("ytSearchInput").value="";
+  var head=document.getElementById("audioHead"); if(head) head.style.display="none";
+  loadTrending();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("navSearch").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(function(){ document.getElementById("ytSearchInput").focus(); },350);
+});
+document.getElementById("navPlaylist").addEventListener("click",function(){
+  var c=document.querySelector('.chip[data-q="__playlist"]'); if(c) c.click(); setTimeout(function(){ document.getElementById("listTitle").scrollIntoView({behavior:"smooth",block:"start"}); },300);
+});
+document.getElementById("navFav").addEventListener("click",function(){
+  var c=document.querySelector('.chip[data-q="__fav"]'); if(c) c.click(); setTimeout(function(){ document.getElementById("listTitle").scrollIntoView({behavior:"smooth",block:"start"}); },300);
+});
+
+/* --- Background playback help --- */
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){
+    if(window.ytPlayer&&ytWant){ try{ ytPlayer.playVideo(); }catch(e){} }
+    if(!audio.paused){ try{ audio.play(); }catch(e){} }
+  }
+});
+
+/* --- PiP mode --- */
+document.addEventListener("click",async function(e){
+  if(!e.target.closest("#ytPipBtn")) return;
+  if(!window.documentPictureInPicture){ toast("Indha browser-la PiP illa pa 📺 Chrome-la try pannu"); return; }
+  try{
+    var pip=await documentPictureInPicture.requestWindow({width:320,height:220});
+    var title=document.getElementById("miniTitle").textContent;
+    var img=document.getElementById("miniImg").src;
+    pip.document.body.style.cssText="margin:0;background:#170833;color:#fff;font-family:sans-serif;text-align:center";
+    pip.document.body.innerHTML='<img src="'+img+'" style="width:100%;height:130px;object-fit:cover"><div style="font-weight:900;padding:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+title+'</div><button id="pp" style="font-size:22px;border:0;border-radius:50%;width:52px;height:52px;background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;cursor:pointer">⏸</button> <button id="pn" style="font-size:18px;border:0;border-radius:50%;width:44px;height:44px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer">⏭</button>';
+    pip.document.getElementById("pp").addEventListener("click",function(){
+      var b=document.getElementById("ytPlayBtn"); if(b){ b.click(); this.textContent=b.textContent; }
+    });
+    pip.document.getElementById("pn").addEventListener("click",function(){ ytNext(1); });
+    toast("📺 PiP mode — vera app use pannalam");
+  }catch(err){ toast("PiP open aagala pa 😕"); }
+});
+
+/* --- Native app background resume --- */
+window.__aziiResume=function(){
+  try{ if(window.__aziiYtWant&&window.ytPlayer&&ytPlayer.playVideo) ytPlayer.playVideo(); }catch(e){}
+  try{ if(audio&&audio.src&&audio.paused&&audio.currentTime>0&&!audio.ended&&window.__aziiFreePlaying) audio.play(); }catch(e){}
+};
+setInterval(function(){ window.ytPlaying=!!ytPlaying; window.__aziiYtWant=!!ytWant; window.ytPlayer=ytPlayer; if(ytWant&&ytPlayer&&ytPlayer.playVideo&&!ytPlaying){ try{ytPlayer.playVideo();}catch(e){} } },1500);
+
+/* Mini player buttons */
+document.getElementById("miniPlay").addEventListener("click",function(e){ e.stopPropagation(); var b=document.getElementById("ytPlayBtn"); if(b) b.click(); });
+document.getElementById("miniNext").addEventListener("click",function(e){ e.stopPropagation(); ytNext(1); });
+document.getElementById("miniPrev").addEventListener("click",function(e){ e.stopPropagation(); ytNext(-1); });
+
+setInterval(function(){
+  try{
+    if(window.AziiNative&&window.AziiNative.setNowPlaying){
+      var t=document.getElementById("miniTitle"),a=document.getElementById("miniArtist"),im=document.getElementById("miniImg");
+      var freeT=document.getElementById("pTitle");
+      // Only movie songs need periodic metadata. Free songs are native: sending
+      // setNowPlaying here used to pause them, so never do it for free playback.
+      if(ytWant&&t&&t.textContent&&t.textContent!=="Song") window.AziiNative.setNowPlaying(t.textContent,a?a.textContent:"",im?im.src:"",true);
+    }
+  }catch(e){}
+},2000);
+
+loadTrending();
+})();
+</script>
+</body>
+</html>
